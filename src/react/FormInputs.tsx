@@ -235,6 +235,7 @@ interface SmallButtonProps {
     className?: string;
     children?: React.ReactNode;
     selected?: boolean;
+    disabled?: boolean;
     title?: string;
     showActive?: boolean;
 }
@@ -243,6 +244,7 @@ export function SmallButton({
     className,
     children,
     selected,
+    disabled,
     title,
     showActive,
 }: SmallButtonProps) {
@@ -257,6 +259,7 @@ export function SmallButton({
             }
             onClick={onClick}
             title={title}
+            disabled={disabled}
             data-active={showActive ? "true" : undefined}
             type="button"
         >

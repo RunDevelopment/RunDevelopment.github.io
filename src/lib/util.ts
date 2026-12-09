@@ -1,3 +1,5 @@
+export const EMPTY_ARRAY: readonly never[] = [];
+
 export const noop = (): void => {};
 export const identity = <T>(x: T): T => x;
 
@@ -118,4 +120,8 @@ export function getDomain(url: string): string {
         // try to get return something sensible
         return url.replace(/^https?:\/\//, "").replace(/[/?#][\s\S]*/, "");
     }
+}
+
+export function delay(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
 }
