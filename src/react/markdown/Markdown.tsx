@@ -280,7 +280,6 @@ function MarkdownRenderer({ markdown }: { markdown: string }) {
                 [
                     rehypeKatex,
                     {
-                        output: "html",
                         strict: true,
                         throwOnError: false,
                         errorColor: "#f44",
