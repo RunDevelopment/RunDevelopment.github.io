@@ -42,7 +42,13 @@ if (meta.image) {
 }
 ---
 
-<BasicLayout headerSelected="blog" tint={meta.accent} headerFancy={!!cover}>
+<BasicLayout
+    headerSelected="blog"
+    tint={meta.accent}
+    headerFancy={!!cover}
+    headerFancyLayout={entry.data.header?.layout}
+    headerFancyTheme={entry.data.header?.theme}
+>
     <Metadata
         title={`${meta.title} - RunDev`}
         description={meta.description}

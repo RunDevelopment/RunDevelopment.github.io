@@ -27,6 +27,13 @@ const blog = defineCollection({
             accent: z.string().optional(),
             image: z.string().optional(),
             imageFadeColor: z.string().optional(),
+
+            header: z
+                .object({
+                    theme: z.string().optional(),
+                    layout: z.string().optional(),
+                })
+                .optional(),
         }),
 });
 

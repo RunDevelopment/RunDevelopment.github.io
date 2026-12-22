@@ -1,0 +1,130 @@
+---
+import BasicLayout from "../layouts/BasicLayout.astro";
+import Metadata from "../layouts/Metadata.astro";
+import { getDomain } from "../lib/util";
+import { H2 } from "../react/headings";
+import { TextLink } from "../react/TextLink";
+
+type Link = {
+    href: string;
+    title: string;
+    description: string;
+};
+type Category = {
+    name: string;
+    links: Link[];
+};
+const links: Category[] = [
+    {
+        name: "Computer Science",
+        links: [
+            {
+                href: "https://astexplorer.net/",
+                title: "AST explorer",
+                description:
+                    "Interactively explore and visualize the ASTs of various programming languages/formats. Supports most popular parsers for each language.",
+            },
+            {
+                href: "https://godbolt.org/",
+                title: "Compiler Explorer",
+                description:
+                    "Interactive compiler explorer for various programming languages, showing assembly output and optimizations. Well known.",
+            },
+            {
+                href: "https://float.exposed",
+                title: "float.exposed",
+                description:
+                    "Floating point format explorer: binary representations of common floating point formats.",
+            },
+            {
+                href: "https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html",
+                title: "Intel® Intrinsics Guide",
+                description:
+                    "Reference for Intel Intrinsics with explanations and examples. Especially useful for SIMD programming.",
+            },
+            {
+                href: "https://microsoft.github.io/DirectX-Specs/d3d/archive/D3D11_3_FunctionalSpec.htm",
+                title: "DirectX 11.3 Functional Specification",
+                description:
+                    "Official Microsoft documentation for the DirectX 11.3 functional specification.",
+            },
+        ],
+    },
+    {
+        name: "Fun",
+        links: [
+            {
+                href: "https://real-or-render.com/",
+                title: "Real or Render",
+                description:
+                    "Can you tell the difference between real photos and AI-generated images?",
+            },
+        ],
+    },
+];
+---
+
+<BasicLayout>
+    <Metadata
+        title="Links - RunDev"
+        description="A collection of links to useful sites"
+        author="Michael Schmidt"
+        slot="meta"
+    />
+
+    <div class="py-8" data-narrow-container>
+        <H2>Links</H2>
+        <p class="my-4">
+            This is a collection of useful sites I found over the years; basically a personal public
+            bookmark list.
+        </p>
+        <p class="my-4">
+            Pretty much everything I do is open source and can be found on{" "}
+            <TextLink href="https://github.com/RunDevelopment">my Github</TextLink>, but some of my
+            projects are also <TextLink href="/projects">here on this website</TextLink>.
+        </p>
+
+        {links.map(({ name, links }) => (
+            <>
+                <H2 id={name.toLowerCase().replace(/\s+/g, "-")}>{name}</H2>
+                <div class="narrow">
+                    {links.map((link) => (
+                        <div class="link-item">
+                            <TextLink href={link.href}>{link.title}</TextLink>
+                            <span class="domain">
+                                {"(" + getDomain(link.href).replace(/^www\./, "") + ")"}
+                            </span>
+                            <span class="sep"> — </span>
+                            {link.description}
+                        </div>
+                    ))}
+                </div>
+            </>
+        ))}
+    </div>
+</BasicLayout>
+
+<style is:global>
+    .link-item {
+        margin-bottom: 1rem;
+        padding-left: 1rem;
+        text-indent: -1rem;
+        text-wrap: pretty;
+
+        a {
+            font-size: 1.25rem;
+        }
+        .domain {
+            user-select: none;
+            padding-left: 0.25rem;
+            white-space: nowrap;
+            color: var(--color-neutral-500);
+            font-size: 0.875rem;
+        }
+        .sep {
+            margin: 0 0.5rem;
+        }
+        p {
+        }
+    }
+</style>
