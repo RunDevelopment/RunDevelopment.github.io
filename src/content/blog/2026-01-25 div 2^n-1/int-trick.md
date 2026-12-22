@@ -8,6 +8,8 @@ tags: optimization math division
 accent: "#e8a47d"
 image: ./m38_2026-01-25.avif
 imageFadeColor: "#070B11"
+header:
+    theme: dark-0-heavy
 ---
 
 $$

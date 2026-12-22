@@ -6,8 +6,10 @@ inlineCodeLanguage: rust
 tags: rust anti-aliasing threshold math
 
 accent: "#418289"
-image: "m31.avif"
+image: "cover m31 resized.avif"
 imageFadeColor: "#0A0D18"
+header:
+    theme: dark-0
 ---
 
 I had a problem some time ago: I wanted to apply a threshold to an image to get a black-and-white version. This is easy enough in most image-editing programs and image libraries (like OpenCV). For example, here's a threshold applied to a masterful artwork:

@@ -12,6 +12,7 @@
     pre[class*="language-"] {
         color: #e3eaf2;
         font-family: var(--font-mono), monospace;
+        font-weight: 400;
         text-align: left;
         white-space: pre;
         word-spacing: normal;
@@ -110,7 +111,7 @@
         color: #e9ae7e;
     }
     .token.keyword.control-flow {
-        color: oklch(0.78 0.18 20);
+        color: oklch(78% 0.15 20);
     }
 
     .token.deleted,

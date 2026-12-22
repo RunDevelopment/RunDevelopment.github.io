@@ -4,15 +4,22 @@ article,
         p {
             margin: 1rem 0;
         }
+        p,
+        ol,
+        ul {
+            font-weight: 350;
+        }
     }
 
-    strong {
-        font-weight: 700;
-    }
     em {
         font-family: var(--font-serif);
         font-style: italic;
+        font-weight: 400;
         font-size: 105%; /* make it slightly bigger */
+    }
+    strong,
+    strong > em {
+        font-weight: 700;
     }
     del {
         text-decoration: line-through;
@@ -27,6 +34,13 @@ article,
         margin: 1rem 0;
         list-style: decimal;
         padding-left: 2.5rem;
+
+        & > li::marker {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            font-size: 110%;
+            line-height: 1;
+        }
     }
     ul {
         margin: 1rem 0;
@@ -91,9 +105,17 @@ article,
         }
     }
     h2:not(#contents) {
-        margin: 2.5rem 0 2rem 0;
+        margin-top: 2.5rem;
+        margin-bottom: 2rem;
         padding-top: 2rem;
+
         max-width: unset !important;
+        @media (width >= 1024px) {
+            --overdraw: 2rem;
+            padding-left: var(--overdraw);
+            padding-right: var(--overdraw);
+            max-width: calc(var(--page-width) + 2 * var(--overdraw)) !important;
+        }
 
         font-family: var(--font-heading);
         font-weight: 500;
@@ -106,7 +128,7 @@ article,
 
         @media (width >= 640px) {
             font-weight: 400;
-            font-size: 2.25rem;
+            font-size: 2.5rem;
             line-height: 1.15;
         }
     }
@@ -200,6 +222,7 @@ article,
     }
     h2#contents + ul {
         top: 0;
+        font-weight: 400;
 
         &,
         & ul {
@@ -378,5 +401,13 @@ article,
             font-size: 5em;
             opacity: 0.5;
         }
+    }
+
+    /* Other special effects */
+
+    .pixel {
+        font-family: var(--font-pixel);
+        font-weight: 400;
+        font-style: normal;
     }
 }

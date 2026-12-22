@@ -124,7 +124,10 @@ Prism.languages.rust = {
         alias: 'property'
     },
     'constant': /\b[A-Z_][A-Z_\d]+\b/,
-    'class-name': /\b[A-Z]\w*\b/,
+    'class-name': [
+        /\b[A-Z]\w*\b/,
+        /\b[a-z]\d+x\d+\b/ // vector and matrix libraries
+    ],
 
     'namespace': {
         pattern: /(?:\b[a-z][a-z_\d]*\s*::\s*)*\b[a-z][a-z_\d]*\s*::(?!\s*<)/,
@@ -136,9 +139,9 @@ Prism.languages.rust = {
     // Hex, oct, bin, dec numbers with visual separators and type suffix
     'number': /\b(?:0x[\dA-Fa-f](?:_?[\dA-Fa-f])*|0o[0-7](?:_?[0-7])*|0b[01](?:_?[01])*|(?:(?:\d(?:_?\d)*)?\.)?\d(?:_?\d)*(?:[Ee][+-]?\d+)?)(?:_?(?:f32|f64|[iu](?:8|16|32|64|size)?))?\b/,
     'boolean': /\b(?:false|true)\b/,
-    'operator': /=>|<<=?|>>(?!\s*[,.:;>)}\]])=?/,
+    'operator': /<<=?|>>(?!\s*[,.:;>)}\]])=?/,
     // == != < <= > >= aren't actually punctuation, but it looks better that way
-    'punctuation': /->|\.\.=|\.{1,3}|::|[{}[\];(),:]|[<>!=]=|[<>]/,
+    'punctuation': /->|\.\.=|\.{1,3}|::|[{}[\];(),:]|[<>!=]=|[<>]|=>/,
     'operator ': /[-+*\/%!^]=?|=[=>]?|&[&=]?|\|[|=]?|<<?=?|>>?=?|[@?]/
 };
 

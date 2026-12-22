@@ -6,6 +6,8 @@ import { Rgb } from "../lib/color";
 
 export interface Props {
     headerFancy?: boolean;
+    headerFancyLayout?: string;
+    headerFancyTheme?: string;
     headerSelected?: HeaderLink;
     headerHidden?: boolean;
     tint?: string;
@@ -39,12 +41,14 @@ const pageBg = Astro.props.pageBg ?? bgColor;
         <Fonts />
         <slot name="head" />
     </head>
-    <body class="font-sans text-zinc-200">
+    <body class="font-sans text-zinc-100">
         {
             !Astro.props.headerHidden && (
                 <Header
                     transition:persist
                     fancy={Astro.props.headerFancy}
+                    layout={Astro.props.headerFancyLayout as never}
+                    theme={Astro.props.headerFancyTheme as never}
                     selected={Astro.props.headerSelected}
                 />
             )

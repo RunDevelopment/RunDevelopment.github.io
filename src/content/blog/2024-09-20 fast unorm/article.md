@@ -9,6 +9,9 @@ tags: rust optimization unorm
 accent: "#55b0ed"
 image: ./ds3-m32-2024-09-19.avif
 imageFadeColor: "#E6F3F4"
+header:
+    theme: light-0
+    layout: right
 ---
 
 $$
